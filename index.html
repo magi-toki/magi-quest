@@ -1708,6 +1708,14 @@ body.magi-unlock-paused > *:not(#magi-glitch-unlock){
 
  </div>
 
+<audio
+  id="site-bgm"
+  src="8bit-omusubi-bouken_Loop(1).ogg"
+  preload="auto"
+  loop>
+</audio>
+
+  
  <audio
   id="birthday-audio"
   preload="auto"
@@ -2229,6 +2237,110 @@ function sound(freq,end,duration,volume=.025,type='square',delay=0){
   });
  }
 }
+
+/* ===== サイト共通BGM ===== */
+
+let siteBgmUnlocked = false;
+let siteBgmFadeTimer = null;
+
+const SITE_BGM_VOLUME = 0.08;
+const SITE_BGM_FADE_TIME = 500;
+
+function getSiteBgm() {
+  return document.getElementById('site-bgm');
+}
+
+// フェード処理
+function fadeSiteBgm(target, callback) {
+  const player = getSiteBgm();
+  if (!player) return;
+
+  clearInterval(siteBgmFadeTimer);
+
+  const startVolume = player.volume;
+  const difference = target - startVolume;
+  const steps = 20;
+  const interval = SITE_BGM_FADE_TIME / steps;
+  let step = 0;
+
+  siteBgmFadeTimer = setInterval(() => {
+    step++;
+
+    player.volume = Math.max(
+      0,
+      Math.min(1, startVolume + difference * (step / steps))
+    );
+
+    if (step >= steps) {
+      clearInterval(siteBgmFadeTimer);
+      siteBgmFadeTimer = null;
+      player.volume = target;
+
+      if (callback) callback();
+    }
+  }, interval);
+}
+
+// 全体BGMを再生
+function playSiteBgm() {
+  const player = getSiteBgm();
+
+  if (!player || !siteBgmUnlocked) return;
+
+  // すでに再生中なら、音量だけフェードイン
+  if (!player.paused) {
+    fadeSiteBgm(SITE_BGM_VOLUME);
+    return;
+  }
+
+  player.volume = 0;
+
+  player.play().then(() => {
+    fadeSiteBgm(SITE_BGM_VOLUME);
+  }).catch(error => {
+    console.warn('Site BGM could not start:', error);
+  });
+}
+
+// 全体BGMを一時停止
+function pauseSiteBgm() {
+  const player = getSiteBgm();
+  if (!player || player.paused) return;
+
+  fadeSiteBgm(0, () => {
+    player.pause();
+  });
+}
+
+// ゲーム画面では全体BGMを停止
+function syncSiteBgm(view) {
+  if (view === 'game' || view === 'typing-game') {
+    pauseSiteBgm();
+  } else {
+    playSiteBgm();
+  }
+}
+
+// 最初のユーザー操作で再生許可
+function unlockSiteBgm() {
+  if (siteBgmUnlocked) return;
+
+  siteBgmUnlocked = true;
+
+  const view = location.hash.slice(1);
+  syncSiteBgm(view);
+}
+
+document.addEventListener('pointerdown', unlockSiteBgm, {
+  once: true
+});
+
+document.addEventListener('keydown', unlockSiteBgm, {
+  once: true
+});
+
+
+  
 
 /* 再生中の音をすべて停止 */
 function stopAllSounds(){
@@ -3179,7 +3291,8 @@ function route(){
 
  const h=location.hash.slice(1);
 const v=['gallery','messages','secret','ending','game','typing-game'].includes(h)?h:'top';
-
+syncSiteBgm(v);
+  
 if (v !== 'game' && window.stopMagiGame) {
   window.stopMagiGame();
 }
