@@ -2243,11 +2243,15 @@ function sound(freq,end,duration,volume=.025,type='square',delay=0){
 let siteBgmUnlocked = false;
 let siteBgmFadeTimer = null;
 
-const SITE_BGM_VOLUME = 0.08;
-const SITE_BGM_FADE_TIME = 500;
+// サイト共通BGMの音量
+const SITE_BGM_VOLUME_PC = 0.08;
+const SITE_BGM_VOLUME_MOBILE = 0.05;
 
-function getSiteBgm() {
-  return document.getElementById('site-bgm');
+// 画面幅で音量を切り替える
+function getSiteBgmVolume() {
+  return window.matchMedia('(max-width: 768px)').matches
+    ? SITE_BGM_VOLUME_MOBILE
+    : SITE_BGM_VOLUME_PC;
 }
 
 // フェード処理
@@ -2289,14 +2293,14 @@ function playSiteBgm() {
 
   // すでに再生中なら、音量だけフェードイン
   if (!player.paused) {
-    fadeSiteBgm(SITE_BGM_VOLUME);
+    fadeSiteBgm(getSiteBgmVolume());
     return;
   }
 
   player.volume = 0;
 
   player.play().then(() => {
-    fadeSiteBgm(SITE_BGM_VOLUME);
+    fadeSiteBgm(getSiteBgmVolume());
   }).catch(error => {
     console.warn('Site BGM could not start:', error);
   });
@@ -2312,9 +2316,13 @@ function pauseSiteBgm() {
   });
 }
 
-// ゲーム画面では全体BGMを停止
+// ゲーム画面・エンディングでは全体BGMを停止
 function syncSiteBgm(view) {
-  if (view === 'game' || view === 'typing-game') {
+  if (
+    view === 'game' ||
+    view === 'typing-game' ||
+    view === 'ending'
+  ) {
     pauseSiteBgm();
   } else {
     playSiteBgm();
