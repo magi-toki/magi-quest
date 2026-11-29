@@ -2255,7 +2255,9 @@ function getSiteBgm() {
 
 // 画面幅で音量を切り替える
 function getSiteBgmVolume() {
-  return window.matchMedia('(max-width: 768px)').matches
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  return isMobile
     ? SITE_BGM_VOLUME_MOBILE
     : SITE_BGM_VOLUME_PC;
 }
