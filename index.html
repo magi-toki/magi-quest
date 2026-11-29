@@ -2240,26 +2240,73 @@ function sound(freq,end,duration,volume=.025,type='square',delay=0){
  }
 }
 
+
 /* ===== サイト共通BGM ===== */
 
 let siteBgmUnlocked = false;
 let siteBgmFadeTimer = null;
 
-// サイト共通BGMの音量
+// スマホ用BGM制御
+let siteBgmSource = null;
+let siteBgmGain = null;
+let siteBgmWebAudioReady = false;
+
+// 音量設定
 const SITE_BGM_VOLUME_PC = 0.08;
-const SITE_BGM_VOLUME_MOBILE = 0.03;
+const SITE_BGM_VOLUME_MOBILE = 0.01;
 const SITE_BGM_FADE_TIME = 500;
 
-// ★ 共通BGMのオーディオ要素を取得
+// スマホ判定
+function isSiteBgmMobile() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(
+    navigator.userAgent
+  );
+}
+
+// BGM要素を取得
 function getSiteBgm() {
   return $('site-bgm');
 }
 
-// 画面幅で音量を切り替える
-function getSiteBgmVolume() {
-  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+// スマホ用Web Audio接続を初期化
+function setupSiteBgmWebAudio() {
+  if (siteBgmWebAudioReady) return true;
 
-  return isMobile
+  const player = getSiteBgm();
+  const ctx = getAudio();
+
+  if (!player || !ctx) return false;
+
+  try {
+    siteBgmSource = ctx.createMediaElementSource(player);
+    siteBgmGain = ctx.createGain();
+
+    siteBgmGain.gain.value = 0;
+
+    siteBgmSource.connect(siteBgmGain);
+    siteBgmGain.connect(ctx.destination);
+
+    // Web Audio側で音量を制御するため、
+    // audio要素自体の音量は最大にする
+    player.volume = 1;
+
+    siteBgmWebAudioReady = true;
+
+    return true;
+
+  } catch (error) {
+    console.warn(
+      'Mobile BGM Web Audio setup failed:',
+      error
+    );
+
+    return false;
+  }
+}
+
+// 画面に応じた音量を取得
+function getSiteBgmVolume() {
+  return isSiteBgmMobile()
     ? SITE_BGM_VOLUME_MOBILE
     : SITE_BGM_VOLUME_PC;
 }
@@ -2267,10 +2314,41 @@ function getSiteBgmVolume() {
 // フェード処理
 function fadeSiteBgm(target, callback) {
   const player = getSiteBgm();
+
   if (!player) return;
 
   clearInterval(siteBgmFadeTimer);
 
+  // スマホ：GainNodeで音量制御
+  if (isSiteBgmMobile() && siteBgmWebAudioReady && siteBgmGain) {
+    const startVolume = siteBgmGain.gain.value;
+    const difference = target - startVolume;
+    const steps = 20;
+    const interval = SITE_BGM_FADE_TIME / steps;
+    let step = 0;
+
+    siteBgmFadeTimer = setInterval(() => {
+      step++;
+
+      siteBgmGain.gain.value = Math.max(
+        0,
+        Math.min(1, startVolume + difference * (step / steps))
+      );
+
+      if (step >= steps) {
+        clearInterval(siteBgmFadeTimer);
+        siteBgmFadeTimer = null;
+
+        siteBgmGain.gain.value = target;
+
+        if (callback) callback();
+      }
+    }, interval);
+
+    return;
+  }
+
+  // PC・Web Audio非対応時：従来の音量制御
   const startVolume = player.volume;
   const difference = target - startVolume;
   const steps = 20;
@@ -2288,6 +2366,7 @@ function fadeSiteBgm(target, callback) {
     if (step >= steps) {
       clearInterval(siteBgmFadeTimer);
       siteBgmFadeTimer = null;
+
       player.volume = target;
 
       if (callback) callback();
@@ -2301,13 +2380,36 @@ function playSiteBgm() {
 
   if (!player || !siteBgmUnlocked) return;
 
-  // すでに再生中なら、音量だけフェードイン
+  // スマホはWeb Audioを初期化
+  if (isSiteBgmMobile()) {
+    setupSiteBgmWebAudio();
+
+    if (siteBgmWebAudioReady) {
+      player.volume = 1;
+
+      const ctx = getAudio();
+
+      if (ctx && ctx.state !== 'running') {
+        ctx.resume().catch(error => {
+          console.warn('AudioContext resume failed:', error);
+        });
+      }
+    }
+  }
+
+  // すでに再生中なら音量だけ調整
   if (!player.paused) {
     fadeSiteBgm(getSiteBgmVolume());
     return;
   }
 
-  player.volume = 0;
+  // スマホでWeb Audio制御できる場合
+  if (isSiteBgmMobile() && siteBgmWebAudioReady) {
+    siteBgmGain.gain.value = 0;
+    player.volume = 1;
+  } else {
+    player.volume = 0;
+  }
 
   player.play().then(() => {
     fadeSiteBgm(getSiteBgmVolume());
@@ -2319,6 +2421,7 @@ function playSiteBgm() {
 // 全体BGMを一時停止
 function pauseSiteBgm() {
   const player = getSiteBgm();
+
   if (!player || player.paused) return;
 
   fadeSiteBgm(0, () => {
@@ -2345,6 +2448,17 @@ function unlockSiteBgm() {
 
   siteBgmUnlocked = true;
 
+  // iPhoneなどではユーザー操作中にAudioContextを再開
+  if (isSiteBgmMobile()) {
+    const ctx = getAudio();
+
+    if (ctx && ctx.state !== 'running') {
+      ctx.resume().catch(error => {
+        console.warn('AudioContext resume failed:', error);
+      });
+    }
+  }
+
   const view = location.hash.slice(1);
   syncSiteBgm(view);
 }
@@ -2356,6 +2470,7 @@ document.addEventListener('pointerdown', unlockSiteBgm, {
 document.addEventListener('keydown', unlockSiteBgm, {
   once: true
 });
+
 
 
   
