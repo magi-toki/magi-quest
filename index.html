@@ -2473,6 +2473,52 @@ document.addEventListener('keydown', unlockSiteBgm, {
 
 
 
+/* ===== ページを離れたときのBGM停止 ===== */
+
+// フェードを待たずにBGMを即時停止
+function stopSiteBgmImmediately() {
+  const player = getSiteBgm();
+  if (!player) return;
+
+  // 実行中のフェード処理を解除
+  clearInterval(siteBgmFadeTimer);
+  siteBgmFadeTimer = null;
+
+  // スマホはGainNodeをミュート
+  if (isSiteBgmMobile() && siteBgmWebAudioReady && siteBgmGain) {
+    siteBgmGain.gain.value = 0;
+  } else {
+    player.volume = 0;
+  }
+
+  player.pause();
+}
+
+// ホーム画面・別アプリなどへ移動したとき
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopSiteBgmImmediately();
+  } else if (siteBgmUnlocked) {
+    // サイトに戻ったら現在の画面に応じて再生
+    const view = location.hash.slice(1);
+    syncSiteBgm(view);
+  }
+});
+
+// ページ自体が離脱するときの予備処理
+window.addEventListener('pagehide', () => {
+  stopSiteBgmImmediately();
+});
+
+// ブラウザの戻る操作などでページに復帰したとき
+window.addEventListener('pageshow', () => {
+  if (!document.hidden && siteBgmUnlocked) {
+    const view = location.hash.slice(1);
+    syncSiteBgm(view);
+  }
+});
+
+  
   
 
 /* 再生中の音をすべて停止 */
