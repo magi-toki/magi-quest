@@ -2295,13 +2295,15 @@ function setupSiteBgmWebAudio() {
     return true;
 
   } catch (error) {
-    console.warn(
-      'Mobile BGM Web Audio setup failed:',
-      error
-    );
+  console.warn(
+    'Mobile BGM Web Audio setup failed:',
+    error
+  );
 
-    return false;
-  }
+  alert('BGM音量制御の初期化に失敗しました：' + error.message);
+
+  return false;
+}
 }
 
 // 画面に応じた音量を取得
