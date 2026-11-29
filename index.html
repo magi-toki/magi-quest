@@ -2378,24 +2378,28 @@ function fadeSiteBgm(target, callback) {
 function playSiteBgm() {
   const player = getSiteBgm();
 
-  if (!player || !siteBgmUnlocked) return;
+  if (!player || !siteBgmUnlocked || document.hidden) return;
+
+  const isMobile = isSiteBgmMobile();
 
   // スマホはWeb Audioを初期化
-  if (isSiteBgmMobile()) {
-    setupSiteBgmWebAudio();
+  // 初期化に失敗した場合は通常のaudio再生に切り替える
+  const useWebAudio = isMobile && setupSiteBgmWebAudio();
 
-    if (siteBgmWebAudioReady) {
-      player.volume = 1;
+  if (useWebAudio) {
+    const ctx = getAudio();
 
-      const ctx = getAudio();
-
-      if (ctx && ctx.state !== 'running') {
-        ctx.resume().catch(error => {
-          console.warn('AudioContext resume failed:', error);
-        });
-      }
+    // awaitせずにAudioContextを再開する
+    if (ctx && ctx.state !== 'running') {
+      ctx.resume().catch(error => {
+        console.warn('AudioContext resume failed:', error);
+      });
     }
+
+    player.volume = 1;
   }
+
+  if (document.hidden) return;
 
   // すでに再生中なら音量だけ調整
   if (!player.paused) {
@@ -2403,19 +2407,26 @@ function playSiteBgm() {
     return;
   }
 
-  // スマホでWeb Audio制御できる場合
-  if (isSiteBgmMobile() && siteBgmWebAudioReady) {
+  // 再生開始時の音量を0にする
+  if (useWebAudio && siteBgmGain) {
     siteBgmGain.gain.value = 0;
     player.volume = 1;
   } else {
     player.volume = 0;
   }
 
-  player.play().then(() => {
-    fadeSiteBgm(getSiteBgmVolume());
-  }).catch(error => {
-    console.warn('Site BGM could not start:', error);
-  });
+  // ユーザー操作の流れを切らずに再生を開始
+  player.play()
+    .then(() => {
+      if (!document.hidden) {
+        fadeSiteBgm(getSiteBgmVolume());
+      } else {
+        player.pause();
+      }
+    })
+    .catch(error => {
+      console.warn('Site BGM could not start:', error);
+    });
 }
 
 // 全体BGMを一時停止
@@ -2473,44 +2484,61 @@ document.addEventListener('keydown', unlockSiteBgm, {
 
 
 
-/* ===== ページを離れたときのBGM停止 ===== */
+/* ===== ページ離脱時の全音楽停止 ===== */
 
-// フェードを待たずにBGMを即時停止
-function stopSiteBgmImmediately() {
-  const player = getSiteBgm();
-  if (!player) return;
+// ページ内の音楽をすべて停止
+function stopAllPageMusic() {
 
-  // 実行中のフェード処理を解除
+  // 共通BGMのフェードを解除
   clearInterval(siteBgmFadeTimer);
   siteBgmFadeTimer = null;
 
-  // スマホはGainNodeをミュート
-  if (isSiteBgmMobile() && siteBgmWebAudioReady && siteBgmGain) {
-    siteBgmGain.gain.value = 0;
-  } else {
-    player.volume = 0;
+  // サイト共通BGM
+  const sitePlayer = getSiteBgm();
+
+  if (sitePlayer) {
+    sitePlayer.pause();
+    sitePlayer.currentTime = 0;
   }
 
-  player.pause();
+  if (siteBgmGain) {
+    siteBgmGain.gain.value = 0;
+  }
+
+  // ページ内のaudio要素をすべて停止
+  document.querySelectorAll('audio').forEach(player => {
+    player.pause();
+    player.currentTime = 0;
+  });
+
+  // ゲームBGMのタイマーを停止
+  if (typeof stopGameBgm === 'function') {
+    stopGameBgm();
+  }
+
+  // Web Audioの効果音・演奏音を停止
+  if (typeof stopAllSounds === 'function') {
+    stopAllSounds();
+  }
 }
 
-// ホーム画面・別アプリなどへ移動したとき
+// ホーム画面・別アプリへ移動したとき
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    stopSiteBgmImmediately();
+    stopAllPageMusic();
   } else if (siteBgmUnlocked) {
-    // サイトに戻ったら現在の画面に応じて再生
+    // 戻ってきたら現在の画面に応じて共通BGMを再開
     const view = location.hash.slice(1);
     syncSiteBgm(view);
   }
 });
 
-// ページ自体が離脱するときの予備処理
+// ページ自体を離れるとき
 window.addEventListener('pagehide', () => {
-  stopSiteBgmImmediately();
+  stopAllPageMusic();
 });
 
-// ブラウザの戻る操作などでページに復帰したとき
+// ブラウザの戻る操作などで復帰したとき
 window.addEventListener('pageshow', () => {
   if (!document.hidden && siteBgmUnlocked) {
     const view = location.hash.slice(1);
