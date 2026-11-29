@@ -2294,13 +2294,11 @@ function setupSiteBgmWebAudio() {
 
     return true;
 
-  } catch (error) {
+ } catch (error) {
   console.warn(
     'Mobile BGM Web Audio setup failed:',
     error
   );
-
-  alert('BGM音量制御の初期化に失敗しました：' + error.message);
 
   return false;
 }
