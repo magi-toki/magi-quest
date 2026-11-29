@@ -2186,8 +2186,8 @@ function getAudio(){
  if(!audioCtx){
   audioCtx=new AC();
   masterGain=audioCtx.createGain();
-  masterGain.gain.value=1.3;
-  masterGain.connect(audioCtx.destination);
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+　masterGain.gain.value = isMobile ? 1.8 : 1.3;
  }
 
  return audioCtx;
