@@ -2248,6 +2248,11 @@ const SITE_BGM_VOLUME_PC = 0.08;
 const SITE_BGM_VOLUME_MOBILE = 0.05;
 const SITE_BGM_FADE_TIME = 500;
 
+// ★ 共通BGMのオーディオ要素を取得
+function getSiteBgm() {
+  return $('site-bgm');
+}
+
 // 画面幅で音量を切り替える
 function getSiteBgmVolume() {
   return window.matchMedia('(max-width: 768px)').matches
