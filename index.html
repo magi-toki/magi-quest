@@ -5603,12 +5603,43 @@ window.openTypingSecretGame = function() {
     const f2=Math.random()<0.5;
     spawn(-1,f2?A:'#ffffff');spawn(-1,f2?'#ffffff':A);
     spawn(1,f2?'#ffffff':A);spawn(1,f2?A:'#ffffff');
+    
     if(pout&&typeof hpValue!=='undefined'){
       hpValue=Math.max(0,hpValue-300);
       mpValue=Math.max(0,mpValue-200);
       updateStatus();
     }
+
+    // ===== トキをタップしたときのランダムメッセージ =====
+    const tokiMessages = {
+      ja: [
+        'お誕生日おめでとうございます！',
+        'クソゲーにまみれた幸せな１年を！',
+        '永遠の29歳',
+        '触りすぎだよwww',
+        '何もないって！',
+      ],
+      ko: [
+        '생일 축하드립니다!',
+        '똥겜으로 가득한 행복한 한 해 보내세요!',
+        '영원한 29살',
+        '너무 많이 만지는 거 아니에요? ㅋㅋㅋㅋ',
+        '아무것도 없다니까요!',
+      ]
+    };
+
+    const lang = document.documentElement.lang === 'ko' ? 'ko' : 'ja';
+    const messages = tokiMessages[lang];
+    const randomMessage = messages[
+      Math.floor(Math.random() * messages.length)
+    ];
+
+    if (window.__dlg) {
+      window.__dlg.play(randomMessage, 'toki');
+    }
+
     try{if(typeof playTextTick==='function')playTextTick();}catch(_){}
+
   }
   toki.addEventListener('click',tap);
 })();
