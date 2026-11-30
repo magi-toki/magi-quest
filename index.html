@@ -1756,6 +1756,11 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 
 @media (min-width: 700px) {
 
+ /* PC：開始画面の背景が地面だけにならないよう中央表示 */
+#start canvas.bg {
+  object-position: center top;
+} 
+
   /* 背景を宇宙空間に */
   body {
     position: relative;
