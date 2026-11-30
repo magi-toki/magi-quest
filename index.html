@@ -977,7 +977,7 @@ h1 {
   height:76px;
   object-fit:contain;
   left:50%;
-  bottom:16px;
+  bottom:3px;
   transform:translateX(-50%);
   pointer-events:none;
   user-select:none;
@@ -1606,7 +1606,7 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 
 
 /* ゲーム開始ボタンの発光をやめて平面に */
-#typing-start{background:var(--pk);color:var(--n0);box-shadow:0 0 0 calc(var(--u)*1) var(--lv);font-size:calc(var(--u)*14);padding:calc(var(--u)*6) calc(var(--u)*20);margin:calc(var(--u)*14) auto}
+#typing-start{background:#fff3a6;color:var(--n0);box-shadow:0 0 0 calc(var(--u)*1) var(--lv);font-size:calc(var(--u)*14);padding:calc(var(--u)*6) calc(var(--u)*20);margin:calc(var(--u)*14) auto}
 #typing-start:hover,#typing-start:focus-visible{background:var(--lv);transform:none}
 
 
@@ -1654,12 +1654,15 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 [data-pose=happy] .mchar{animation:mg-bob2 .8s steps(1) infinite}
 [data-pose=bounce] .mchar{animation:mg-hop .9s steps(1) infinite}
 [data-pose=bounce] .mshadow{display:block;animation:mg-shadow .9s steps(1) infinite}
+[data-pose=flower] .mchar{animation:mg-sway 1.6s steps(1) infinite}
 [data-pose=shy] .mchar{animation:mg-sway 1.2s steps(1) infinite}
 @keyframes mg-bob{0%{transform:none}50%{transform:translateY(calc(var(--u)*1))}}
 @keyframes mg-bob2{0%{transform:none}50%{transform:translateY(calc(var(--u)*-2))}}
 @keyframes mg-hop{0%{transform:none}15%{transform:translateY(calc(var(--u)*-5))}30%{transform:translateY(calc(var(--u)*-9))}45%{transform:translateY(calc(var(--u)*-11))}60%{transform:translateY(calc(var(--u)*-9))}75%{transform:translateY(calc(var(--u)*-5))}90%{transform:none}}
 @keyframes mg-shadow{0%{transform:none}15%{transform:scaleX(.9)}30%{transform:scaleX(.8)}45%{transform:scaleX(.7)}60%{transform:scaleX(.8)}75%{transform:scaleX(.9)}90%{transform:none}}
 @keyframes mg-sway{0%{transform:none}25%{transform:translateX(calc(var(--u)*-2))}50%{transform:none}75%{transform:translateX(calc(var(--u)*2))}}
+.mdia{position:absolute;width:calc(var(--u)*5)!important;height:auto!important;filter:drop-shadow(0 0 calc(var(--u)*1) #fff3a6);animation:mg-tw 1.2s steps(1) infinite;animation-delay:var(--d)}
+@keyframes mg-tw{0%{opacity:1;transform:scale(1)}25%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}75%{opacity:.4;transform:scale(.8)}100%{opacity:1}}
 @keyframes mg-heart{0%{opacity:1;transform:none}12%{transform:translateY(calc(var(--u)*-5))}24%{transform:translateY(calc(var(--u)*-10))}36%{transform:translateY(calc(var(--u)*-15))}48%{transform:translateY(calc(var(--u)*-20))}60%{transform:translateY(calc(var(--u)*-25))}72%{transform:translateY(calc(var(--u)*-30))}84%{opacity:0;transform:translateY(calc(var(--u)*-35))}100%{opacity:0}}
 
 
@@ -1772,52 +1775,41 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
     z-index: 1;
   }
 
-  /* 流れ星 */
-  body::after {
-    content: "";
-    position: fixed;
-    z-index: 0;
-    pointer-events: none;
-    top: 15%;
-    left: -160px;
-    width: 130px;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(201,168,255,.2),
-      #f4f0ff,
-      transparent
-    );
-    box-shadow: 0 0 8px rgba(201,168,255,.7);
-    transform: rotate(-25deg);
-    animation: space-shooting-star 14s linear infinite;
-  }
 
-  @keyframes space-shooting-star {
-    0% {
-      left: -160px;
-      top: 15%;
-      opacity: 0;
-    }
-    5% {
-      opacity: 1;
-    }
-    18% {
-      left: 110%;
-      top: 48%;
-      opacity: 0;
-    }
-    100% {
-      left: 110%;
-      top: 48%;
-      opacity: 0;
-    }
-  }
 }
 
 
   
+
+/* ===== ギャラリー：宝物庫（レンガの壁）＋宝箱の棚 ===== */
+#v-gallery{background-color:#07061e;background-repeat:repeat;background-size:calc(var(--u)*24) calc(var(--u)*16);background-position:0 0;image-rendering:pixelated}
+#v-gallery .win::before{background:rgba(7,6,30,.8)}
+#v-gallery .grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*4) calc(var(--u)*4);margin-top:calc(var(--u)*6)}
+#v-gallery .card{flex-direction:column;justify-content:flex-start;align-items:center;gap:0;width:auto;min-height:calc(var(--u)*52);padding:calc(var(--u)*6) calc(var(--u)*1) calc(var(--u)*3);border:0;background:none;text-align:center}
+#v-gallery .card::before{display:none!important}
+#v-gallery .card::after{content:"";position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);top:calc(var(--u)*32);height:calc(var(--u)*4);background:#4b2f9a;box-shadow:inset 0 calc(var(--u)*1) 0 #8a6fe0,0 calc(var(--u)*1) 0 #07061e}
+#v-gallery .card canvas.gchest{width:calc(var(--u)*32)!important;height:auto!important;margin:0 auto calc(var(--u)*6);position:relative;z-index:1;flex:none}
+#v-gallery .card.seen canvas.gchest{filter:brightness(.78)}
+#v-gallery .card:hover,#v-gallery .card:focus-visible{background:none}
+#v-gallery .card:hover canvas.gchest,#v-gallery .card:focus-visible canvas.gchest{animation:g-hop .5s steps(1) infinite}
+#v-gallery .card:focus-visible{outline:calc(var(--u)*1) dashed var(--pk);outline-offset:calc(var(--u)*-1)}
+@keyframes g-hop{50%{transform:translateY(calc(var(--u)*-2))}}
+#v-gallery .unread-star{position:absolute;top:calc(var(--u)*3);left:calc(50% + var(--u)*14);z-index:2;font-size:calc(var(--u)*9);line-height:1;animation:bl .8s steps(2) infinite}
+#v-gallery .ca{flex:none;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);max-width:100%;font-size:calc(var(--u)*7);line-height:calc(var(--u)*9);color:var(--lv);text-align:center}
+#v-gallery .ca canvas.sp{width:calc(var(--u)*11)!important;height:auto!important;flex:none}
+#v-gallery .tag.s{position:absolute;top:calc(var(--u)*1);left:calc(var(--u)*2)}
+.gsp{position:absolute;width:calc(var(--u)*2);height:calc(var(--u)*2);background:#fff;pointer-events:none;box-shadow:calc(var(--u)*-2) 0 #f08ac0,calc(var(--u)*2) 0 #f08ac0,0 calc(var(--u)*-2) #f08ac0,0 calc(var(--u)*2) #f08ac0;animation:sp-tw 1.4s steps(2) infinite}
+
+/* 未開封の宝箱は黄色く光る（開けると消える） */
+#v-gallery .card:not(.seen) canvas.gchest{animation:g-glow 1.2s steps(1) infinite}
+#v-gallery .card:not(.seen):hover canvas.gchest,#v-gallery .card:not(.seen):focus-visible canvas.gchest{animation:g-hop .5s steps(1) infinite,g-glow 1.2s steps(1) infinite}
+@keyframes g-glow{
+ 0%{filter:drop-shadow(0 0 calc(var(--u)*2) #ffd23f) drop-shadow(0 0 calc(var(--u)*1) #fff3a6)}
+ 50%{filter:drop-shadow(0 0 calc(var(--u)*4) #ffd23f) drop-shadow(0 0 calc(var(--u)*2) #fff3a6)}
+}
+/* 宝箱ポップアップ・作品表示とも中央。作品表示は JS で作品が中央に来るよう上へ寄せる */
+.mo{align-items:center}
+.mo .win{transition:none}
 </style>
 
 </head>
@@ -2214,7 +2206,9 @@ const PAL={
  B:'#c07a35',
  D:'#6b3a14',
  C:'#5fe3ff',
- S:'#9a8fb0'
+ S:'#9a8fb0',
+ Q:'#ffb3c6',
+ A:'#bfe9ff'
 };
 
 const SP={
@@ -2281,22 +2275,29 @@ chestO:`................
 .KDDDDDDDDDDDDK.
 ..KKKKKKKKKKKK..`,
 
-parfait:`...GG.GG...
-....GGG....
-..KKRRRKK..
-.KRRWRRRRK.
-.KKRRRRRKK.
-KWWWWWWWWWK
-KWLWWWWWWWK
-KRRRRRRRRRK
-KRRWRRRRRRK
-KWWWWWWWWWK
-.KLLLLLLLK.
-..KLLLLLK..
-...KKSKK...
-....KSK....
-...KSSSK...
-...KKKKK...`,
+parfait:`.....GG....D.
+....KGGK..DK.
+...KRRRRK.K..
+..KRRWRRRK...
+..KRRRRRRK...
+...KKRRKK....
+..KWWWWWWWK..
+.KWWQWWWWWWK.
+.KWWWWWWWWWK.
+KKKKKKKKKKKKK
+KAQQQQQRQQQAK
+KAQRQQQQQRQAK
+KAWWWWWWWWWAK
+KAYYYYYYYYYAK
+.KARRRQRRRAK.
+.KAWWWWWWWAK.
+..KAWWWWWAK..
+...KAAAAAK...
+....KAAAK....
+.....KAK.....
+...KKAAAKK...
+..KAAAAAAAK..
+...KKKKKKK...`,
 
 star:`.....K.....
 ....KYK....
@@ -3455,6 +3456,14 @@ function markWorkViewed(w){
   if(star){
    star.remove();
   }
+
+  const oldChest=last.querySelector('.gchest');
+  if(oldChest){
+   const openChest=px('chestO',2);
+   openChest.classList.add('gchest');
+   oldChest.replaceWith(openChest);
+   last.classList.add('seen');
+  }
  }
 
 maybeShowEnding();
@@ -4017,26 +4026,26 @@ function grid(){
 
   b.type='button';
 
+  const viewed=isWorkViewed(w);
+  if(viewed)b.classList.add('seen');
+
   const i=el('i');
-  i.dataset.s=w.type==='NOVEL'?'book':'gem';
-  i.dataset.z=5;
+  i.dataset.s=viewed?'chestO':'chestC';
+  i.dataset.z=2;
 
   b.append(i);
 
-  if(!isWorkViewed(w)){
-   const star=el('span','unread-star','★');
-
-   star.setAttribute('aria-label','未閲覧');
-   star.title='未閲覧';
-
-   b.append(star);
-  }
 
   if(w.sample){
    b.append(el('span','tag s','SAMPLE'));
   }
 
-  b.append(el('span','ca',L(w.author)));
+  const nm=el('span','ca');
+  const ti=el('i');
+  ti.dataset.s=w.type==='NOVEL'?'book':'gem';
+  ti.dataset.z=1;
+  nm.append(ti,L(w.author));
+  b.append(nm);
 
   b.onclick=()=>openW(w,b);
 
@@ -4044,6 +4053,7 @@ function grid(){
  });
 
  hy(g);
+ g.querySelectorAll('.card > canvas.sp').forEach(c=>c.classList.add('gchest'));
 }
 
 document.querySelectorAll('.tab').forEach(b=>{
@@ -4063,6 +4073,8 @@ function openW(w,opener){
 
  last=opener;
 
+ $('mo').classList.remove('work');
+ $('mo').querySelector('.win').style.transform='';
  $('mo').classList.add('on');
  document.body.style.overflow='hidden';
 
@@ -4103,6 +4115,8 @@ function openW(w,opener){
 }
 
 function detail(w){
+ $('mo').classList.add('work');
+ $('mo').querySelector('.win').style.transform='';
  // 詳細画面が表示された時点で閲覧済みにする
  markWorkViewed(w);
 
@@ -4152,9 +4166,29 @@ function detail(w){
  }
 
  hy(b);
+ centerWork();
+ const _im=b.querySelector('.art img');
+ if(_im&&!_im.complete)_im.addEventListener('load',centerWork);
 }
 
+// 作品（画像／本文）が画面の中央に来るようにポップアップを上下に寄せる
+function centerWork(){
+ const mo=$('mo'),win=mo.querySelector('.win');
+ if(!mo.classList.contains('on'))return;
+ win.style.transform='';
+ const tg=$('mb').querySelector('.art,.novel');
+ if(!tg)return;
+ const mr=mo.getBoundingClientRect(),wr=win.getBoundingClientRect(),tr=tg.getBoundingClientRect();
+ let dy=(mr.top+mr.height/2)-(tr.top+tr.height/2);
+ // 窓が画面からはみ出さない範囲に制限
+ const minDy=mr.top-wr.top,maxDy=mr.bottom-wr.bottom;
+ dy=Math.max(Math.min(dy,maxDy),minDy);
+ if(Math.abs(dy)>0.5)win.style.transform='translateY('+Math.round(dy)+'px)';
+}
+window.addEventListener('resize',()=>{try{centerWork()}catch(e){}});
+
 function closeW(){
+ $('mo').querySelector('.win').style.transform='';
  T.forEach(clearTimeout);
 
  T=[];
@@ -5495,7 +5529,7 @@ window.openTypingSecretGame = function() {
   for(let x=0;x<192;x++){const h=Math.round(gy-24+6*Math.sin(x/17+seed)+4*Math.sin(x/7.3));R(x,h,1,gy-h,'#1b1672')}
   for(let x=0;x<192;x++){const h=Math.round(gy-9+3*Math.sin(x/11+2));R(x,h,1,gy-h,'#110e48')}
   R(0,gy,192,H-gy,'#07061e');R(0,gy,192,1,'#6a55c0');
-  for(let y=gy+1;y<H;y++)for(let x=0;x<192;x++)if((x+y)%4==0&&y<gy+32)R(x,y,1,1,'#14115a');
+  for(let y=gy+1;y<H;y++)for(let x=0;x<192;x++){const d=y-gy;if(d<12?(x+y)%4==0:d<22?(x+y)%8==0&&(y%2==0):d<32?(x*5+y*3)%16==0:false)R(x,y,1,1,'#14115a')}
   for(let i=0;i<10;i++){const x=Math.floor(rnd()*188),y=gy+6+Math.floor(rnd()*18);R(x,y,1,3,'#2c2590');R(x+2,y+1,1,2,'#2c2590')}}
  scene($('sbg'),352,222,11);scene($('field'),184,150,7);scene($('field2'),184,150,19);
 
@@ -5537,18 +5571,25 @@ window.openTypingSecretGame = function() {
  const base=SP.crow.trim().split('\n').map(r=>[...r]);
  function mod(f){const g=base.map(r=>r.slice());f(g);return g.map(r=>r.join('')).join('\n')}
  const clearEyes=g=>{[13,14].forEach(y=>[15,16,25,26].forEach(x=>{g[y][x]='V'}))};
- SP.crowHappy=mod(g=>{clearEyes(g);[[13,16],[13,17],[14,15],[14,18],[13,26],[13,27],[14,25],[14,28]].forEach(([y,x])=>{g[y][x]='K'})});
+ SP.crowHappy=mod(g=>{clearEyes(g);[[13,14],[13,15],[14,13],[14,16],[13,26],[13,27],[14,25],[14,28]].forEach(([y,x])=>{g[y][x]='K'})});
  SP.crowShy=mod(g=>{clearEyes(g);[14,15,16,17].forEach(x=>{g[14][x-1]='K'});[24,25,26,27].forEach(x=>{g[14][x]='K'});
   [15,16].forEach(y=>{[11,12,13,28,29,30].forEach(x=>{g[y][x]='H'})})});
- const POSES=['idle','happy','bounce','shy'];
+   SP.crowFlower=mod(g=>{
+  [[16,18],[16,17],[17,16],[17,15],[17,14],[17,13],[16,23],[16,24],[17,25],[17,26],[17,27]].forEach(([y,x])=>{g[y][x]='G'});
+  const F=['..KHHHK..','.KKHHHKK.','KHHHHHHHK','HHHHYHHHH','HHHYYYHHH','KKHHYHHKK','KHHHHHHHK','KHHHKHHHK','.KKK.KKK.'];
+  F.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')g[13+j][6+i]=c}));
+ });
+ SP.dia='..W..\n.W.W.\nW...W\n.W.W.\n..W..';
+ const POSES=['idle','happy','bounce','shy','flower'];
  let last=-1;
  window.pickMagi=function(){
   const root=document.getElementById('mcrow');if(!root)return;
   let i;do{i=Math.floor(Math.random()*POSES.length)}while(i===last);last=i;
   const p=POSES[i];root.dataset.pose=p;
   const ch=document.getElementById('mchar'),hs=document.getElementById('mhearts');
-  ch.replaceChildren(px(p==='happy'?'crowHappy':p==='shy'?'crowShy':'crow',4));
+  ch.replaceChildren(px(p==='happy'?'crowHappy':p==='shy'?'crowShy':p==='flower'?'crowFlower':'crow',4));
   hs.replaceChildren();
+  if(p==='idle'){[[-8,6,0],[80,2,.5],[-12,34,1.1],[84,38,.3],[10,-6,.8],[64,-8,1.4]].forEach(([x,y,d])=>{const e=px('dia',2);e.className='sp mdia';e.style.left='calc(var(--u)*'+x+')';e.style.top='calc(var(--u)*'+y+')';e.style.setProperty('--d',d+'s');hs.append(e)})}
   if(p==='happy'){[14,38,60].forEach((x,k)=>{const h=px('heart',2);h.className='sp mheart';h.style.left='calc(var(--u)*'+x+')';h.style.setProperty('--d',(k*.7)+'s');hs.append(h)})}
  };
  const _say=say;
@@ -5734,6 +5775,35 @@ window.openTypingSecretGame = function() {
 
   }
   toki.addEventListener('click',tap);
+})();
+</script>
+
+<script>
+/* ===== ギャラリー：レンガ壁の背景とキラキラ ===== */
+(function(){
+  const v=document.getElementById('v-gallery');
+  if(!v)return;
+  const c=document.createElement('canvas');c.width=24;c.height=16;
+  const g=c.getContext('2d');
+  g.fillStyle='#0a0832';g.fillRect(0,0,24,16);
+  g.fillStyle='#1a1670';
+  for(let r=0;r<4;r++){
+    g.fillRect(0,r*4+3,24,1);
+    const off=r%2?6:0;
+    for(let x=off;x<24;x+=12)g.fillRect(x,r*4,1,3);
+  }
+  g.fillStyle='#100e48';
+  [[3,1],[9,2],[15,1],[20,2],[4,5],[11,6],[17,5],[22,6],[2,9],[8,10],[14,9],[19,10],[5,13],[12,14],[18,13],[23,14]].forEach(p=>g.fillRect(p[0],p[1],1,1));
+  v.style.backgroundImage='url('+c.toDataURL()+')';
+  [[12,52],[172,70],[8,128],[176,176],[92,18],[16,210],[172,248]].forEach((p,i)=>{
+    const s=document.createElement('i');
+    s.className='gsp';
+    s.style.left='calc(var(--u)*'+p[0]+')';
+    s.style.top='calc(var(--u)*'+p[1]+')';
+    s.style.animationDelay=(-i*0.37)+'s';
+    s.setAttribute('aria-hidden','true');
+    v.appendChild(s);
+  });
 })();
 </script>
 </body>
