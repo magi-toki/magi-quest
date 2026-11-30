@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -621,12 +622,16 @@ h1 {
 }
 
 /* フッター */
-.site-footer {
-  text-align:center;
-  padding:20px 10px;
-  color:var(--pl);
-  font-size:12px;
-  letter-spacing:.08em;
+.music-credit {
+  margin-top: 5px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--v2);
+}
+
+.music-credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* ===== エンディング ===== */
@@ -1709,9 +1714,7 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 #start .st-crow canvas{display:block;filter:brightness(1.7);animation:st-bob .5s steps(1) infinite}
 @keyframes st-fly{from{transform:translateX(calc(100vw + 20px))}to{transform:translateX(-80px)}}
 @keyframes st-bob{0%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-#start .st-logo{margin:0;font-weight:400;text-align:center}
-#start .st-logo small{display:block;font-size:14px;color:var(--pl);letter-spacing:.15em}
-#start .st-logo b{display:block;font-weight:400;font-size:clamp(44px,15vw,84px);line-height:1.08;color:#f4f0ff;
+#start .st-logo{margin:0;font-weight:400;text-align:center}#start .st-logo small {display:block;font-size:14px;color:var(--pl);letter-spacing:.15em;margin-bottom:18px;}#start .st-logo b{display:block;font-weight:400;font-size:clamp(44px,15vw,84px);line-height:1.08;color:#f4f0ff;
  text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),3px 3px var(--ink),-3px 3px var(--ink),3px -3px var(--ink),-3px -3px var(--ink),3px 6px var(--p3),0 6px var(--p3);
  animation:st-drop .5s steps(5) both}
 @keyframes st-drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
@@ -1819,6 +1822,35 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 /* 宝箱ポップアップ・作品表示とも中央。作品表示は JS で作品が中央に来るよう上へ寄せる */
 .mo{align-items:center}
 .mo .win{transition:none}
+
+
+
+.music-credit {
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 11px;
+  color: #aaa0c5;
+  opacity: 0.8;
+}
+
+.music-credit-title {
+  color: #d8c99c;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.music-credit p {
+  margin: 5px 0;
+}
+
+.music-credit a {
+  color: #aaa0c5;
+  text-decoration: underline;
+}
+
+
+
+  
 </style>
 
 </head>
@@ -2173,7 +2205,16 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 </section>
 </main>
 <footer class="site-footer">
- 기획·제작　다윤 ・nico
+  <div>기획·제작　다윤 ・nico</div>
+
+  <div class="music-credit">
+    <div>♪ MUSIC CREDIT：おむすびの冒険　Music by もみじば</div>
+    <a href="https://music.storyinvention.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+      もみじばミュージック
+    </a>
+  </div>
 </footer>
 <div class="mo" id="mo" role="dialog" aria-modal="true">
  <div class="win">
@@ -3217,7 +3258,7 @@ ja:{
  cmd_m:'おいわいメッセージ',
  cmd_t:'トップにもどる',
  gal_h:'GALLERY / さくひんギャラリー',
- gal_n:'マギから届いた作品をえらんで、たからばこを開こう。',
+ gal_n:'マギから届いたたからばこを開けよう',
  game_guide:'トキニムのお祝いのためにパフェといちごをあつめよう！',
  ending_prompt:'エンディングを見る',
  game_back:'トップへ戻る',
@@ -3264,7 +3305,7 @@ ko:{
  cmd_m:'축하 메시지',
  cmd_t:'처음으로',
   gal_h:'GALLERY / 작품 갤러리',
- gal_n:'마기가 보내준 작품을 골라 보물상자를 열어 봐요.',
+ gal_n:'마기가 보내온 보물상자를 열어 보자!',
  game_guide:'토키님의 생일을 축하하기 위해 파르페와 딸기를 모으자!',
  ending_prompt:'엔딩 보기',
  ending_title:'ENDING / 모두 고마워요!',
@@ -5125,7 +5166,7 @@ function resolveCorrectAnswer() {
 
   $('typing-description').textContent = ko
     ? '떨어지는 글자의 발음을 입력해 적을 물리치세요!'
-    : '落ちてくる文字の読みを入力して敵をたおそう！';
+    : '落ちてくる言葉のよみを入力して敵をたおそう！';
 
   const choiceMode = isMobileChoiceMode();
 
