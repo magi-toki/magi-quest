@@ -1730,89 +1730,97 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
 
 
 /* ===================================================
-   PC ONLY：MAGI QUEST SPACE BACKGROUND
-   左右に宇宙・星・流れ星を追加
+   左右の余白に流れ星を表示
+   PC専用・左右独立アニメーション
    =================================================== */
 
-@media (min-width: 700px) {
+/* 左側の流れ星 */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
 
-  /* 背景を宇宙空間に */
-  body {
-    position: relative;
-    isolation: isolate;
-    background-color: #07061e !important;
-    background-image:
-      radial-gradient(ellipse at 15% 30%, rgba(75,47,154,.24), transparent 40%),
-      radial-gradient(ellipse at 85% 70%, rgba(34,28,122,.30), transparent 42%),
-      radial-gradient(1px 1px at 20px 30px, #f4f0ff 99%, transparent),
-      radial-gradient(1px 1px at 80px 110px, #c9a8ff 99%, transparent),
-      radial-gradient(2px 2px at 150px 60px, #f08ac0 99%, transparent),
-      radial-gradient(1px 1px at 190px 170px, #f4f0ff 99%, transparent);
-    background-size:
-      100% 100%,
-      100% 100%,
-      230px 210px,
-      270px 260px,
-      310px 290px,
-      350px 330px;
-    background-position:
-      center,
-      center,
-      0 0,
-      40px 20px,
-      100px 80px,
-      20px 120px;
-    background-repeat: repeat;
-  }
+  left: calc(
+    (100vw - min(100vw, 100dvh * 192 / 352)) / 4
+  );
+  top: 18%;
 
-  /* 中央のゲーム画面を最前面に */
-  .frame {
-    position: relative;
-    z-index: 1;
-  }
+  width: 90px;
+  height: 2px;
 
-  /* 流れ星 */
-  body::after {
-    content: "";
-    position: fixed;
-    z-index: 0;
-    pointer-events: none;
-    top: 15%;
-    left: -160px;
-    width: 130px;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(201,168,255,.2),
-      #f4f0ff,
-      transparent
-    );
-    box-shadow: 0 0 8px rgba(201,168,255,.7);
-    transform: rotate(-25deg);
-    animation: space-shooting-star 14s linear infinite;
-  }
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201,168,255,.5),
+    #f4f0ff,
+    transparent
+  );
 
-  @keyframes space-shooting-star {
-    0% {
-      left: -160px;
-      top: 15%;
-      opacity: 0;
-    }
-    5% {
-      opacity: 1;
-    }
-    18% {
-      left: 110%;
-      top: 48%;
-      opacity: 0;
-    }
-    100% {
-      left: 110%;
-      top: 48%;
-      opacity: 0;
-    }
+  box-shadow: 0 0 8px rgba(201,168,255,.7);
+  transform: rotate(-25deg);
+
+  animation: space-shooting-star-left 8s ease-in-out infinite;
+}
+
+/* 右側の流れ星 */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+
+  right: calc(
+    (100vw - min(100vw, 100dvh * 192 / 352)) / 4
+  );
+  top: 68%;
+
+  width: 90px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240,138,192,.5),
+    #f4f0ff,
+    transparent
+  );
+
+  box-shadow: 0 0 8px rgba(240,138,192,.7);
+  transform: rotate(25deg);
+
+  animation: space-shooting-star-right 11s ease-in-out infinite;
+}
+
+/* 左側のアニメーション */
+@keyframes space-shooting-star-left {
+  0%, 100% {
+    opacity: 0;
+    translate: -20px -20px;
   }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+    translate: 20px 35px;
+  }
+}
+
+/* 右側のアニメーション */
+@keyframes space-shooting-star-right {
+  0%, 100% {
+    opacity: 0;
+    translate: 20px -20px;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+    translate: -20px 35px;
+  }
+}
 }
 
 
