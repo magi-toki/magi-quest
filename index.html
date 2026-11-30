@@ -3581,7 +3581,7 @@ To. 아름다움의 화신 토키님 토키님을 알게 된 지는 아직 오�
   {
     from:{ja:'nico',ko:'nico'},
     text:{
-      ja:'お誕生日おめでとうございます！私はトキさんの【マギ想いなところ】が好きです。トキニムはいつもマギを想い、マギもまたトキニムを想う………そんな関係がとても素敵だなと思います。…なのでこの拙くて可愛いサイトもトキニムの広くてふか〜い心で、愛として受け止めてくださいね！wwwいつも楽しませてくれてありがとうございます！大好き♡',
+      ja:'お誕生日おめでとうございます！私はトキさんの【マギ想いなところ】が好きです。トキニムはいつもマギを想い、マギもまたトキニムを想う……そんな関係がとても素敵だなと思います。…なのでこの拙くて可愛いサイトもトキニムの広くてふか〜い心で、愛として受け止めてくださいね！wwwいつも楽しませてくれてありがとうございます！大好き♡',
       ko:'생일 축하드립니다! 저는 토키님의 【마기를 소중히 여기는 마음】을 좋아해요. 토키님은 마기를 생각하고, 마기도 토키님을 생각하고…… 그러니까 이 서툴고 귀여운 사이트도 토키님의 넓고 깊~은 마음으로 사랑으로 받아 주세요! www 항상 즐겁게 해 주셔서 감사해요! 정말 좋아해요~♡'
     }
   },
@@ -3653,8 +3653,8 @@ const SPECIAL_THANKS_MESSAGE_NAMES = [
 
 /* 最後に表示する企画・制作メンバー */
 const SPECIAL_THANKS_CREDITS = [
-  {ja:'ダユン',ko:'다윤'},
-  {ja:'nico',ko:'nico'}
+  {ja:'nico',ko:'nico'},
+  {ja:'ダユン',ko:'다윤'}
 ];
 
 
@@ -3667,12 +3667,13 @@ function renderSpecialThanks(){
   list.replaceChildren();
 
   // ① 作品投稿者：WORKSから取得
-  const workNames = WORKS
+    const workNames = WORKS
     .map(w => L(w.author))
     .filter(name =>
       name &&
       !name.includes('■■(name)') &&
-      name.toLowerCase() !== 'nico'
+      name.toLowerCase() !== 'nico' &&
+      name !== L({ja:'ダユン',ko:'다윤'})
     );
 
   // ② メッセージ投稿者：手入力
@@ -5611,7 +5612,7 @@ window.openTypingSecretGame = function() {
 
  const st=$('start');
  const TX={
-  ja:{tap:'TAP TO START',s1:'このページは 音が出ます',s2:'音量に ちゅうい してね',fan:'ファンメイド（非公式）のお祝いページです'},
+  ja:{tap:'TAP TO START',s1:'このサイトは 音が出ます',s2:'音量に ちゅうい してね',fan:'ファンメイド（非公式）のお祝いサイトです'},
   ko:{tap:'TAP TO START',s1:'이 페이지는 소리가 나요',s2:'볼륨에 주의해 주세요',fan:'팬이 만든 (비공식) 축하 페이지입니다'}
  };
  const SPK=['.....W......','....WW...L..','WWWWWW....L.','WWWWWW.L..L.','WWWWWW.L..L.','WWWWWW....L.','....WW...L..','.....W......'];
