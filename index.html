@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -1533,6 +1532,11 @@ button:focus-visible{outline:calc(var(--u)*1) dashed var(--pk);outline-offset:ca
 #v-top>.win,#v-messages>.win,#v-messages>.note,#v-messages>.c{margin-left:calc(var(--u)*6);margin-right:calc(var(--u)*6)}
 .site-footer{flex:none;padding:calc(var(--u)*2) 0;text-align:center;font-size:calc(var(--u)*5.5);line-height:calc(var(--u)*8);letter-spacing:.08em;color:var(--v2);background:var(--n0)}
 
+/* 制作・BGMクレジット：固定せず、各画面のスクロール末尾に表示 */
+.credit-end{margin:calc(var(--u)*4) calc(var(--u)*6) 0;padding:calc(var(--u)*14) 0 calc(var(--u)*14);text-align:center;font-size:calc(var(--u)*5.5);line-height:calc(var(--u)*9);letter-spacing:.06em;color:var(--v2)}
+.credit-end .music-credit{margin:calc(var(--u)*3) 0 0;padding:0;font-size:inherit;line-height:inherit;color:var(--v2);opacity:1}
+.credit-end .music-credit a{display:inline-block;margin-top:calc(var(--u)*1);color:var(--lv);text-decoration:underline}
+
 /* ウィンドウ：角を段々に欠いた二重枠 */
 .win{--n:calc(var(--u)*2);position:relative;isolation:isolate;margin:calc(var(--u)*5) 0;padding:calc(var(--u)*5) calc(var(--u)*9);border:0;background:var(--lv);box-shadow:none;color:var(--wh);text-align:left;
  clip-path:polygon(var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)),0 var(--n),var(--n) var(--n))}
@@ -1926,6 +1930,7 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
   </p>
   <i class="more" id="dlg-more" aria-hidden="true" hidden></i>
  </div>
+
 </section>
 
 <section id="v-game" class="view" hidden>
@@ -2204,18 +2209,6 @@ h1.tlogo{position:absolute;left:0;right:0;top:calc(var(--u)*17);margin:0;text-al
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div>기획·제작　다윤 ・nico</div>
-
-  <div class="music-credit">
-    <div>♪ MUSIC CREDIT：おむすびの冒険　Music by もみじば</div>
-    <a href="https://music.storyinvention.com/"
-       target="_blank"
-       rel="noopener noreferrer">
-      もみじばミュージック
-    </a>
-  </div>
-</footer>
 <div class="mo" id="mo" role="dialog" aria-modal="true">
  <div class="win">
   <button class="btn x" id="mx" type="button" data-i="close"></button>
@@ -5881,6 +5874,19 @@ window.openTypingSecretGame = function() {
     s.setAttribute('aria-hidden','true');
     v.appendChild(s);
   });
+})();
+</script>
+<script>
+/* 制作クレジットを各画面のスクロール末尾に追加。BGMクレジットはBGMが流れる画面だけ（エンディングは除く） */
+(function(){
+ const made='<div>기획·제작　다윤 ・nico</div>';
+ const music='<div class="music-credit"><div>♪ MUSIC CREDIT：おむすびの冒険　Music by もみじば</div><a href="https://music.storyinvention.com/" target="_blank" rel="noopener noreferrer">もみじばミュージック</a></div>';
+ const noBgm=['v-game','v-typing-game']; // サイトBGMを止める画面
+ document.querySelectorAll('.wrap > .view').forEach(v=>{
+  if(v.id==='v-ending'||v.querySelector(':scope > .credit-end'))return;
+  const d=document.createElement('div');d.className='credit-end';
+  d.innerHTML=made+(noBgm.includes(v.id)?'':music);v.appendChild(d);
+ });
 })();
 </script>
 </body>
